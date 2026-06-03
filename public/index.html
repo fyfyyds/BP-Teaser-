@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>BP 转 Teaser</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="brand">
+        <button class="icon-button" type="button" aria-label="菜单">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" /></svg>
+        </button>
+        <div class="brand-mark">
+          <img src="./assets/mtm-capital-logo-v2.png?v=20260602-netlify-v3" alt="超越摩尔 MTM Capital" />
+        </div>
+        <h1>BP 转 Teaser</h1>
+      </div>
+      <nav class="top-actions" aria-label="顶部操作">
+        <button class="ghost-button" type="button" id="historyButton">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7M3 4v5h5M12 7v5l3 2" /></svg>
+          历史记录
+        </button>
+        <button class="ghost-button" type="button" id="settingsButton">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8Zm0-6v3m0 14v3M4.9 4.9l2.1 2.1m10 10 2.1 2.1M2 12h3m14 0h3M4.9 19.1l2.1-2.1m10-10 2.1-2.1" /></svg>
+          设置
+        </button>
+        <div class="team-pill" aria-label="当前团队">
+          <span>PE</span>
+          <strong>PE 团队</strong>
+        </div>
+      </nav>
+    </header>
+
+    <main class="app-shell">
+      <section class="workspace" aria-label="BP 转 Teaser 工作台">
+        <div class="section-heading">
+          <div>
+            <h2>BP 转 Teaser</h2>
+            <p id="serviceStatus">服务检查中</p>
+          </div>
+          <span class="status-badge" id="jobStatus">待生成</span>
+        </div>
+
+        <div class="upload-grid">
+          <section class="panel upload-panel">
+            <div class="panel-title">
+              <h3>上传 BP 资料</h3>
+              <button class="link-button danger" type="button" id="clearBpButton">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V5h6v2m-8 0 1 15h8l1-15" /></svg>
+                清空全部
+              </button>
+            </div>
+            <label class="dropzone" id="bpDropzone">
+              <input id="bpInput" type="file" multiple />
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 17V4m0 0 5 5m-5-5-5 5M5 20h14" /></svg>
+              <strong>拖拽文件到此处，或点击上传</strong>
+              <span>最多 10 个文件，支持 PDF、PPT、Word、Excel 和图片</span>
+            </label>
+            <div class="file-count" id="bpCount">已上传 0 / 10</div>
+            <ul class="file-list" id="bpFileList" aria-live="polite"></ul>
+          </section>
+
+          <section class="panel upload-panel">
+            <div class="panel-title">
+              <h3>上传模板</h3>
+              <button class="link-button" type="button" id="clearTemplateButton">清除模板</button>
+            </div>
+            <label class="dropzone compact" id="templateDropzone">
+              <input id="templateInput" type="file" accept=".ppt,.pptx,.doc,.docx" />
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 17V4m0 0 5 5m-5-5-5 5M5 20h14" /></svg>
+              <strong>拖拽模板到此处，或点击上传</strong>
+              <span>不上传则使用工作区内置模板</span>
+            </label>
+            <ul class="file-list single" id="templateFileList" aria-live="polite"></ul>
+            <div class="template-note">
+              <span></span>
+              <p id="templateModeHint">简易版会优先匹配 1 页 Teaser 模板。</p>
+            </div>
+          </section>
+        </div>
+
+        <section class="panel mode-panel">
+          <div class="mode-copy">
+            <h3>输出版本</h3>
+            <p id="modeDescription">信息密集型 1 页项目卡，不新增投资亮点模块。</p>
+          </div>
+          <div class="segmented" role="radiogroup" aria-label="输出版本">
+            <button class="segment active" type="button" data-mode="brief" aria-pressed="true">简易版</button>
+            <button class="segment" type="button" data-mode="detailed" aria-pressed="false">详细版</button>
+          </div>
+          <button class="primary-button" type="button" id="generateButton" disabled>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0 5-5m-5 5-5-5M5 21h14" /></svg>
+            生成文档
+          </button>
+        </section>
+
+        <section class="panel progress-panel">
+          <div class="panel-title">
+            <h3>生成进度</h3>
+            <span id="progressEta">等待上传资料</span>
+          </div>
+          <ol class="steps" id="steps">
+            <li class="step active" data-step="receive"><span>1</span><strong>文件接收</strong><small>待开始</small></li>
+            <li class="step" data-step="rules"><span>2</span><strong>规则同步</strong><small>待开始</small></li>
+            <li class="step" data-step="generate"><span>3</span><strong>生成文档</strong><small>待开始</small></li>
+            <li class="step" data-step="qa"><span>4</span><strong>质量记录</strong><small>待开始</small></li>
+            <li class="step" data-step="done"><span>5</span><strong>完成</strong><small>待开始</small></li>
+          </ol>
+          <div class="log-box" id="logBox" aria-live="polite">
+            <p><span></span>等待 BP 资料上传。</p>
+          </div>
+        </section>
+
+        <section class="panel results-panel">
+          <div class="panel-title">
+            <h3>下载结果</h3>
+            <button class="link-button" type="button" id="downloadAllButton" disabled>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0 5-5m-5 5-5-5M5 21h14" /></svg>
+              全部下载
+            </button>
+          </div>
+          <div class="result-table" id="resultTable">
+            <div class="table-head">
+              <span>文件名称</span>
+              <span>版本</span>
+              <span>生成时间</span>
+              <span>大小</span>
+              <span>操作</span>
+            </div>
+            <div class="empty-state" id="emptyResults">暂无生成结果</div>
+          </div>
+        </section>
+      </section>
+
+      <aside class="chat-panel" aria-label="Skill 更新助手">
+        <div class="chat-header">
+          <div>
+            <h2>Skill 更新助手</h2>
+            <p>补充规则会写入更新记录</p>
+          </div>
+          <button class="icon-button" type="button" id="pinChatButton" aria-label="固定聊天">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14 4 6 6-4 1-4 8-2-2 8-4 1-4-6-6Z" /></svg>
+          </button>
+        </div>
+        <div class="messages" id="messages" aria-live="polite"></div>
+        <form class="chat-input" id="chatForm">
+          <textarea id="chatText" rows="3" placeholder="发送补充要求..."></textarea>
+          <button class="send-button" type="submit" aria-label="发送">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m21 3-7 18-4-8-8-4 19-6Z" /></svg>
+          </button>
+        </form>
+      </aside>
+    </main>
+
+    <script src="./app.js" type="module"></script>
+  </body>
+</html>

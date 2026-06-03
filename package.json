@@ -1,0 +1,21 @@
+{
+  "name": "bp-to-teaser-web",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Local and deployable web UI for BP to Teaser workflow.",
+  "main": "server.cjs",
+  "scripts": {
+    "build": "node -e \"console.log('Netlify static build: no build step required.')\"",
+    "start": "node server.cjs",
+    "check": "node --check server.cjs && node --check public/app.js && node --check netlify/functions/health.mjs && node --check netlify/functions/chat.mjs && node --check netlify/functions/jobs.mjs && node --check netlify/functions/generate.mjs && node --check netlify/functions/_shared/config.mjs && node --check netlify/functions/_shared/http.mjs && node --check netlify/functions/_shared/state.mjs && node --check netlify/functions/_shared/generator.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@netlify/blobs": "^10.7.4",
+    "jszip": "^3.10.1",
+    "pdfjs-dist": "^5.6.205",
+    "pptxgenjs": "^4.0.1"
+  }
+}
